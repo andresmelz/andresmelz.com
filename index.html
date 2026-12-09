@@ -464,7 +464,7 @@ p.addEventListener('timeupdate',function(){if(!drag&&p.duration){pos.value=p.cur
 pos.addEventListener('input',function(){drag=true;if(p.duration)cur.textContent=fmt(pos.value/100*p.duration);});
 pos.addEventListener('change',function(){if(p.duration)p.currentTime=pos.value/100*p.duration;drag=false;});
 var G='*',bl=document.getElementById('bl'),bq=document.getElementById('bq'),bs=document.getElementById('bs'),b0=document.getElementById('b0');
-function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o');}
 function apply(){var q=norm(bq.value).trim(),n=0;document.querySelectorAll('.beat').forEach(function(r){var txt=norm(r.dataset.title+' '+r.querySelector('.bm').textContent);var ok=(G==='*'||r.dataset.genre===G)&&(!q||q.split(/\s+/).every(function(w){return txt.indexOf(w)>-1}));r.hidden=!ok;if(ok)n++;});b0.hidden=n>0;}
 function sortL(){var rs=Array.prototype.slice.call(document.querySelectorAll('.beat')),m=bs.value;function bpm(r){var x=(r.querySelector('.bm').textContent.match(/(\d+) BPM/)||[])[1];return x?+x:(m==='bpm'?1e9:-1);}
 rs.sort(function(a,b){if(m==='az')return a.dataset.title.localeCompare(b.dataset.title,'es');if(m==='za')return b.dataset.title.localeCompare(a.dataset.title,'es');if(m==='bpm')return bpm(a)-bpm(b);if(m==='bpmd')return bpm(b)-bpm(a);return (+a.dataset.i)-(+b.dataset.i);});
