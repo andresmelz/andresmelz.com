@@ -80,6 +80,12 @@ ul.beats{margin:0;padding:0;list-style:none;border-top:1px solid #ffffff1a}
 .bar input[type=range]{flex:1;accent-color:var(--wine);height:28px;cursor:pointer}
 body.has-bar{padding-bottom:120px}
 @media (max-width:600px){.bar .in{padding:10px 16px}}
+
+.dl{max-width:440px;width:calc(100% - 32px);padding:0;border:1px solid #ffffff22;border-radius:12px;background:var(--card);color:var(--ink)}
+.dl::backdrop{background:#000a}
+.dl form{padding:28px;display:flex;flex-direction:column;gap:14px}
+.dl input[type=email]{min-height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
+.dl input[type=email]:focus{outline:2px solid var(--sil);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -180,7 +186,7 @@ body.has-bar{padding-bottom:120px}
 <div class="wrap sec">
 <div style="display:flex;flex-direction:column;gap:14px">
 <div class="h2"><i aria-hidden="true"></i><h2 class="serif">BEATS</h2></div>
-<p style="font-size:16px;line-height:1.6;color:var(--mut);max-width:680px"><strong style="color:var(--ink);font-weight:600">Bájalos gratis con tag para componer.</strong> Cuando vayas a grabar en serio o a subir la canción, compras la licencia y te llegan los archivos sin tag y el acuerdo por email. ¿Lo quieres a la medida? <a class="u" href="https://cal.com/andresmelz/consulta">Hablemos</a>.</p>
+<p style="font-size:16px;line-height:1.6;color:var(--mut);max-width:680px"><strong style="color:var(--ink);font-weight:600">Bájalos gratis con tag para componer.</strong> Solo te pido tu email. Cuando vayas a grabar en serio o a subir la canción, compras la licencia y te llegan los archivos sin tag y el acuerdo por email. ¿Lo quieres a la medida? <a class="u" href="https://cal.com/andresmelz/consulta">Hablemos</a>.</p>
 </div>
 <div class="filters" role="group" aria-label="Filtrar por género"><button type="button" class="f on" data-g="*">Todos</button><button type="button" class="f" data-g="R&amp;B">R&amp;B</button><button type="button" class="f" data-g="Perreo">Perreo</button><button type="button" class="f" data-g="Jerk Trap">Jerk Trap</button><button type="button" class="f" data-g="Sexy Drill">Sexy Drill</button><button type="button" class="f" data-g="House">House</button></div>
 <ul class="beats">
@@ -188,7 +194,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Me Puse Pa Ti"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Me Puse Pa Ti</span><span class="bm">R&B · 85 BPM · G#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/me-puse-pa-ti-85bpm-g-min.mp3" download="Me Puse Pa Ti (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-me-puse-pa-ti-85bpm-g-min">Gratis con tag ↓</a>
+<a class="free" data-slug="me-puse-pa-ti-85bpm-g-min" href="media/beats/me-puse-pa-ti-85bpm-g-min.mp3" download="Me Puse Pa Ti (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-me-puse-pa-ti-85bpm-g-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=me-puse-pa-ti-85bpm-g-min" data-goatcounter-click="beat-mp3-me-puse-pa-ti-85bpm-g-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=me-puse-pa-ti-85bpm-g-min" data-goatcounter-click="beat-wav-me-puse-pa-ti-85bpm-g-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=me-puse-pa-ti-85bpm-g-min" data-goatcounter-click="beat-stems-me-puse-pa-ti-85bpm-g-min">Stems $250</a>
@@ -199,7 +205,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Wonderful"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Wonderful</span><span class="bm">R&B · 92 BPM · Am</span></div>
 <div class="buy">
-<a class="free" href="media/beats/wonderful-92bpm-amin.mp3" download="Wonderful (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-wonderful-92bpm-amin">Gratis con tag ↓</a>
+<a class="free" data-slug="wonderful-92bpm-amin" href="media/beats/wonderful-92bpm-amin.mp3" download="Wonderful (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-wonderful-92bpm-amin">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=wonderful-92bpm-amin" data-goatcounter-click="beat-mp3-wonderful-92bpm-amin">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=wonderful-92bpm-amin" data-goatcounter-click="beat-wav-wonderful-92bpm-amin">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=wonderful-92bpm-amin" data-goatcounter-click="beat-stems-wonderful-92bpm-amin">Stems $250</a>
@@ -210,7 +216,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Dream Team"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Dream Team</span><span class="bm">R&B · 94 BPM · G#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/dream-team-94bpm-g-min.mp3" download="Dream Team (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-dream-team-94bpm-g-min">Gratis con tag ↓</a>
+<a class="free" data-slug="dream-team-94bpm-g-min" href="media/beats/dream-team-94bpm-g-min.mp3" download="Dream Team (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-dream-team-94bpm-g-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=dream-team-94bpm-g-min" data-goatcounter-click="beat-mp3-dream-team-94bpm-g-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=dream-team-94bpm-g-min" data-goatcounter-click="beat-wav-dream-team-94bpm-g-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=dream-team-94bpm-g-min" data-goatcounter-click="beat-stems-dream-team-94bpm-g-min">Stems $250</a>
@@ -221,7 +227,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Haz Lo Que Te Digo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Haz Lo Que Te Digo</span><span class="bm">R&B · 113 BPM · A#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/haz-lo-que-te-digo-113bpm-a-min.mp3" download="Haz Lo Que Te Digo (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-haz-lo-que-te-digo-113bpm-a-min">Gratis con tag ↓</a>
+<a class="free" data-slug="haz-lo-que-te-digo-113bpm-a-min" href="media/beats/haz-lo-que-te-digo-113bpm-a-min.mp3" download="Haz Lo Que Te Digo (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-haz-lo-que-te-digo-113bpm-a-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=haz-lo-que-te-digo-113bpm-a-min" data-goatcounter-click="beat-mp3-haz-lo-que-te-digo-113bpm-a-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=haz-lo-que-te-digo-113bpm-a-min" data-goatcounter-click="beat-wav-haz-lo-que-te-digo-113bpm-a-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=haz-lo-que-te-digo-113bpm-a-min" data-goatcounter-click="beat-stems-haz-lo-que-te-digo-113bpm-a-min">Stems $250</a>
@@ -232,7 +238,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar C T Ve"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">C T Ve</span><span class="bm">R&B · 120 BPM · C#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/c-t-ve-120bpm-c-min.mp3" download="C T Ve (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-c-t-ve-120bpm-c-min">Gratis con tag ↓</a>
+<a class="free" data-slug="c-t-ve-120bpm-c-min" href="media/beats/c-t-ve-120bpm-c-min.mp3" download="C T Ve (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-c-t-ve-120bpm-c-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=c-t-ve-120bpm-c-min" data-goatcounter-click="beat-mp3-c-t-ve-120bpm-c-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=c-t-ve-120bpm-c-min" data-goatcounter-click="beat-wav-c-t-ve-120bpm-c-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=c-t-ve-120bpm-c-min" data-goatcounter-click="beat-stems-c-t-ve-120bpm-c-min">Stems $250</a>
@@ -243,7 +249,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Cerrando Y Abriendo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Cerrando Y Abriendo</span><span class="bm">R&B · 128 BPM · Dm · prod. con Søul &amp; Straight Up Global</span></div>
 <div class="buy">
-<a class="free" href="media/beats/cerrando-y-abriendo-128bpm-dmin.mp3" download="Cerrando Y Abriendo (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-cerrando-y-abriendo-128bpm-dmin">Gratis con tag ↓</a>
+<a class="free" data-slug="cerrando-y-abriendo-128bpm-dmin" href="media/beats/cerrando-y-abriendo-128bpm-dmin.mp3" download="Cerrando Y Abriendo (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-cerrando-y-abriendo-128bpm-dmin">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=cerrando-y-abriendo-128bpm-dmin" data-goatcounter-click="beat-mp3-cerrando-y-abriendo-128bpm-dmin">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=cerrando-y-abriendo-128bpm-dmin" data-goatcounter-click="beat-wav-cerrando-y-abriendo-128bpm-dmin">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=cerrando-y-abriendo-128bpm-dmin" data-goatcounter-click="beat-stems-cerrando-y-abriendo-128bpm-dmin">Stems $250</a>
@@ -254,7 +260,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Bajan Los Panties"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Bajan Los Panties</span><span class="bm">R&B · 153 BPM · G#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/bajan-los-panties-153bpm-g-min.mp3" download="Bajan Los Panties (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-bajan-los-panties-153bpm-g-min">Gratis con tag ↓</a>
+<a class="free" data-slug="bajan-los-panties-153bpm-g-min" href="media/beats/bajan-los-panties-153bpm-g-min.mp3" download="Bajan Los Panties (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-bajan-los-panties-153bpm-g-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=bajan-los-panties-153bpm-g-min" data-goatcounter-click="beat-mp3-bajan-los-panties-153bpm-g-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=bajan-los-panties-153bpm-g-min" data-goatcounter-click="beat-wav-bajan-los-panties-153bpm-g-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=bajan-los-panties-153bpm-g-min" data-goatcounter-click="beat-stems-bajan-los-panties-153bpm-g-min">Stems $250</a>
@@ -265,7 +271,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Morir Tratando"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Morir Tratando</span><span class="bm">R&B · 154 BPM · Am</span></div>
 <div class="buy">
-<a class="free" href="media/beats/morir-tratando-154bpm-amin.mp3" download="Morir Tratando (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-morir-tratando-154bpm-amin">Gratis con tag ↓</a>
+<a class="free" data-slug="morir-tratando-154bpm-amin" href="media/beats/morir-tratando-154bpm-amin.mp3" download="Morir Tratando (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-morir-tratando-154bpm-amin">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=morir-tratando-154bpm-amin" data-goatcounter-click="beat-mp3-morir-tratando-154bpm-amin">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=morir-tratando-154bpm-amin" data-goatcounter-click="beat-wav-morir-tratando-154bpm-amin">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=morir-tratando-154bpm-amin" data-goatcounter-click="beat-stems-morir-tratando-154bpm-amin">Stems $250</a>
@@ -276,7 +282,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Dreamstate"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Dreamstate</span><span class="bm">R&B · 160 BPM · Bm · prod. con Straight Up Global</span></div>
 <div class="buy">
-<a class="free" href="media/beats/dreamstate-160bpm-bmin.mp3" download="Dreamstate (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-dreamstate-160bpm-bmin">Gratis con tag ↓</a>
+<a class="free" data-slug="dreamstate-160bpm-bmin" href="media/beats/dreamstate-160bpm-bmin.mp3" download="Dreamstate (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-dreamstate-160bpm-bmin">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=dreamstate-160bpm-bmin" data-goatcounter-click="beat-mp3-dreamstate-160bpm-bmin">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=dreamstate-160bpm-bmin" data-goatcounter-click="beat-wav-dreamstate-160bpm-bmin">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=dreamstate-160bpm-bmin" data-goatcounter-click="beat-stems-dreamstate-160bpm-bmin">Stems $250</a>
@@ -287,7 +293,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Fantasías En Tus Ojos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Fantasías En Tus Ojos</span><span class="bm">R&B</span></div>
 <div class="buy">
-<a class="free" href="media/beats/fantasias-en-tus-ojos.mp3" download="Fantasías En Tus Ojos (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-fantasias-en-tus-ojos">Gratis con tag ↓</a>
+<a class="free" data-slug="fantasias-en-tus-ojos" href="media/beats/fantasias-en-tus-ojos.mp3" download="Fantasías En Tus Ojos (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-fantasias-en-tus-ojos">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=fantasias-en-tus-ojos" data-goatcounter-click="beat-mp3-fantasias-en-tus-ojos">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=fantasias-en-tus-ojos" data-goatcounter-click="beat-wav-fantasias-en-tus-ojos">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=fantasias-en-tus-ojos" data-goatcounter-click="beat-stems-fantasias-en-tus-ojos">Stems $250</a>
@@ -298,7 +304,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Pandilla"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Pandilla</span><span class="bm">Perreo · 95 BPM · G#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/pandilla-95bpm-g-min.mp3" download="Pandilla (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-pandilla-95bpm-g-min">Gratis con tag ↓</a>
+<a class="free" data-slug="pandilla-95bpm-g-min" href="media/beats/pandilla-95bpm-g-min.mp3" download="Pandilla (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-pandilla-95bpm-g-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=pandilla-95bpm-g-min" data-goatcounter-click="beat-mp3-pandilla-95bpm-g-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=pandilla-95bpm-g-min" data-goatcounter-click="beat-wav-pandilla-95bpm-g-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=pandilla-95bpm-g-min" data-goatcounter-click="beat-stems-pandilla-95bpm-g-min">Stems $250</a>
@@ -309,7 +315,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar A Tu Tiempo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">A Tu Tiempo</span><span class="bm">Perreo · 100 BPM · Bm</span></div>
 <div class="buy">
-<a class="free" href="media/beats/a-tu-tiempo-100bpm-bmin.mp3" download="A Tu Tiempo (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-a-tu-tiempo-100bpm-bmin">Gratis con tag ↓</a>
+<a class="free" data-slug="a-tu-tiempo-100bpm-bmin" href="media/beats/a-tu-tiempo-100bpm-bmin.mp3" download="A Tu Tiempo (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-a-tu-tiempo-100bpm-bmin">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=a-tu-tiempo-100bpm-bmin" data-goatcounter-click="beat-mp3-a-tu-tiempo-100bpm-bmin">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=a-tu-tiempo-100bpm-bmin" data-goatcounter-click="beat-wav-a-tu-tiempo-100bpm-bmin">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=a-tu-tiempo-100bpm-bmin" data-goatcounter-click="beat-stems-a-tu-tiempo-100bpm-bmin">Stems $250</a>
@@ -320,7 +326,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar La Lu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">La Lu</span><span class="bm">Jerk Trap · 133 BPM · Cm</span></div>
 <div class="buy">
-<a class="free" href="media/beats/la-lu-133bpm-cmin.mp3" download="La Lu (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-la-lu-133bpm-cmin">Gratis con tag ↓</a>
+<a class="free" data-slug="la-lu-133bpm-cmin" href="media/beats/la-lu-133bpm-cmin.mp3" download="La Lu (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-la-lu-133bpm-cmin">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=la-lu-133bpm-cmin" data-goatcounter-click="beat-mp3-la-lu-133bpm-cmin">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=la-lu-133bpm-cmin" data-goatcounter-click="beat-wav-la-lu-133bpm-cmin">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=la-lu-133bpm-cmin" data-goatcounter-click="beat-stems-la-lu-133bpm-cmin">Stems $250</a>
@@ -331,7 +337,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Afuera"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Afuera</span><span class="bm">Sexy Drill · 142 BPM · G#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/afuera-142bpm-g-min.mp3" download="Afuera (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-afuera-142bpm-g-min">Gratis con tag ↓</a>
+<a class="free" data-slug="afuera-142bpm-g-min" href="media/beats/afuera-142bpm-g-min.mp3" download="Afuera (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-afuera-142bpm-g-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=afuera-142bpm-g-min" data-goatcounter-click="beat-mp3-afuera-142bpm-g-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=afuera-142bpm-g-min" data-goatcounter-click="beat-wav-afuera-142bpm-g-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=afuera-142bpm-g-min" data-goatcounter-click="beat-stems-afuera-142bpm-g-min">Stems $250</a>
@@ -342,7 +348,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Genuina"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Genuina</span><span class="bm">House · 115 BPM · F#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/genuina-115bpm-f-min.mp3" download="Genuina (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-genuina-115bpm-f-min">Gratis con tag ↓</a>
+<a class="free" data-slug="genuina-115bpm-f-min" href="media/beats/genuina-115bpm-f-min.mp3" download="Genuina (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-genuina-115bpm-f-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=genuina-115bpm-f-min" data-goatcounter-click="beat-mp3-genuina-115bpm-f-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=genuina-115bpm-f-min" data-goatcounter-click="beat-wav-genuina-115bpm-f-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=genuina-115bpm-f-min" data-goatcounter-click="beat-stems-genuina-115bpm-f-min">Stems $250</a>
@@ -353,7 +359,7 @@ body.has-bar{padding-bottom:120px}
 <button type="button" class="play" aria-label="Escuchar Esperanzita"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Esperanzita</span><span class="bm">House · 126 BPM · A#m</span></div>
 <div class="buy">
-<a class="free" href="media/beats/esperanzita-126bpm-a-min.mp3" download="Esperanzita (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-esperanzita-126bpm-a-min">Gratis con tag ↓</a>
+<a class="free" data-slug="esperanzita-126bpm-a-min" href="media/beats/esperanzita-126bpm-a-min.mp3" download="Esperanzita (con tag) - Andrés Melz.mp3" data-goatcounter-click="beat-free-esperanzita-126bpm-a-min">Gratis con tag ↓</a>
 <a href="https://buy.stripe.com/cNi9AVcs5aDK8pX6GJ2VG07?client_reference_id=esperanzita-126bpm-a-min" data-goatcounter-click="beat-mp3-esperanzita-126bpm-a-min">MP3 $35</a>
 <a href="https://buy.stripe.com/8x214pgIl6nu21zc132VG08?client_reference_id=esperanzita-126bpm-a-min" data-goatcounter-click="beat-wav-esperanzita-126bpm-a-min">WAV $75</a>
 <a href="https://buy.stripe.com/7sY6oJ2Rv7ry0Xv4yB2VG09?client_reference_id=esperanzita-126bpm-a-min" data-goatcounter-click="beat-stems-esperanzita-126bpm-a-min">Stems $250</a>
@@ -392,6 +398,22 @@ body.has-bar{padding-bottom:120px}
 </nav>
 </div>
 </footer>
+<dialog id="dl" class="dl" aria-labelledby="dl-t">
+<form id="dl-f" method="dialog" novalidate>
+<p class="lbl" style="margin:0">DESCARGA GRATIS</p>
+<h3 class="serif" id="dl-t" style="font-size:26px">—</h3>
+<p style="font-size:15px;line-height:1.6;color:var(--sil)">Déjame tu email y te bajo el beat completo con tag para que compongas. También te aviso cuando suba beats nuevos.</p>
+<label for="dl-e" class="lbl">TU EMAIL</label>
+<input id="dl-e" type="email" name="EMAIL" autocomplete="email" required placeholder="tu@email.com">
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<p id="dl-err" role="alert" style="font-size:13px;color:#E8A0AB;min-height:1em"></p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<button type="submit" class="btn btn-solid" id="dl-go" style="border:0;cursor:pointer">DESCARGAR</button>
+<button type="button" class="btn btn-line" id="dl-x" style="background:transparent;cursor:pointer">CANCELAR</button>
+</div>
+<p style="font-size:12px;line-height:1.5;color:var(--mut)">Solo para componer y hacer demos. Para subir la canción necesitas una licencia. Te puedes dar de baja de los emails cuando quieras.</p>
+</form>
+</dialog>
 <div class="bar" id="bar" role="region" aria-label="Reproductor de beats">
 <div class="in">
 <span class="serif now" id="now">—</span>
@@ -426,6 +448,18 @@ p.addEventListener('timeupdate',function(){if(!drag&&p.duration){pos.value=p.cur
 pos.addEventListener('input',function(){drag=true;if(p.duration)cur.textContent=fmt(pos.value/100*p.duration);});
 pos.addEventListener('change',function(){if(p.duration)p.currentTime=pos.value/100*p.duration;drag=false;});
 document.querySelectorAll('.f').forEach(function(f){f.addEventListener('click',function(){document.querySelectorAll('.f').forEach(function(x){x.classList.remove('on')});f.classList.add('on');var g=f.dataset.g;document.querySelectorAll('.beat').forEach(function(r){r.hidden=!(g==='*'||r.dataset.genre===g)});});});
+})();
+</script>
+<script>
+(function(){var d=document.getElementById('dl'),f=document.getElementById('dl-f'),e=document.getElementById('dl-e'),err=document.getElementById('dl-err'),go=document.getElementById('dl-go'),pend=null,ACT="https://8b3b849b.sibforms.com/serve/MUIFAChCNixj-y5fX3zOG9OJn3GsGHyWQxSMciXiNicZh5yEwItFudNr8ftzlvEE5zTsCyFyWNcIfY0URY8gRakpZwgPvlxnALwqPSWJMpL5ZyWGUsjHUeHjakQS2SC54OCQ_P3K3z8Z2pBNF49U0NYo05tS4DaiIyfKSF62hfhBsYxrJT8BULUD3TLLYjE0zTCGR-PD7Qttzy8WAw==";
+function known(){try{return localStorage.getItem('am_email')}catch(x){return null}}
+function save(v){try{localStorage.setItem('am_email',v)}catch(x){}}
+function down(a){var t=document.createElement('a');t.href=a.getAttribute('href');t.download=a.getAttribute('download')||'';document.body.appendChild(t);t.click();t.remove();if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'beat-descarga-'+a.dataset.slug,event:true});}
+document.querySelectorAll('.buy a.free').forEach(function(a){a.addEventListener('click',function(ev){if(known())return;ev.preventDefault();pend=a;document.getElementById('dl-t').textContent=a.closest('.beat').dataset.title;err.textContent='';d.showModal();e.focus();});});
+document.getElementById('dl-x').onclick=function(){d.close();};
+f.addEventListener('submit',function(ev){ev.preventDefault();var v=e.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent='Pon un email válido.';e.focus();return;}
+go.disabled=true;go.textContent='UN SEGUNDO…';var fd=new FormData();fd.append('EMAIL',v);fd.append('email_address_check','');fd.append('locale','es');fd.append('html_type','simple');
+fetch(ACT,{method:'POST',mode:'no-cors',body:fd}).catch(function(){}).then(function(){save(v);d.close();go.disabled=false;go.textContent='DESCARGAR';if(pend)down(pend);});});
 })();
 </script>
 <script data-goatcounter="https://andresmelz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
