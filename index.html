@@ -38,6 +38,7 @@ p{margin:0}
 .price{font-size:14px;color:var(--mut)}.price b{font-size:28px;font-weight:600;color:var(--ink)}
 .pack{border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .pack .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
+.lk{color:inherit;transition:border-color .15s,transform .15s}.lk:hover{color:inherit;border-color:var(--sil);transform:translateY(-2px)}.cta{font-size:11px;font-weight:600;letter-spacing:3px;color:var(--sil)}.lk:hover .cta{color:var(--ink)}
 .lbl{font-size:12px;letter-spacing:3px;color:var(--mut)}
 ol.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
 ol.steps li{padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
@@ -92,16 +93,16 @@ dl{margin:0;display:flex;flex-direction:column;gap:20px}dd{margin:6px 0 0;font-s
 <p style="font-size:16px;color:var(--mut)">Precios base. Cada proyecto se cotiza antes de empezar.</p>
 </div>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-<article class="card"><h3 class="serif">Grabación</h3><p class="d">Voces en La Armería. 2 horas por $100 o 4 horas por $180.</p><p class="price">Desde <b>$50</b> / hora</p></article>
-<article class="card"><h3 class="serif">Mezcla</h3><p class="d">Voces sobre beat estéreo o mezcla completa con stems. También remoto: me mandas los archivos desde donde estés.</p><p class="price">Desde <b>$125</b></p></article>
-<article class="card"><h3 class="serif">Mezcla y master</h3><p class="d">Tu canción mezclada y masterizada, lista para subir a plataformas.</p><p class="price">Desde <b>$175</b></p></article>
-<article class="card"><h3 class="serif">Producción</h3><p class="d">Beat a la medida, hecho para tu canción.</p><p class="price">Desde <b>$450</b></p></article>
+<a class="card lk" href="https://cal.com/andresmelz" aria-label="Grabación: reservar"><h3 class="serif">Grabación</h3><p class="d">Voces en La Armería. 2 horas por $100 o 4 horas por $180.</p><p class="price">Desde <b>$50</b> / hora</p><span class="cta">RESERVAR →</span></a>
+<a class="card lk" href="https://cal.com/andresmelz/consulta" aria-label="Mezcla: consulta gratis"><h3 class="serif">Mezcla</h3><p class="d">Voces sobre beat estéreo o mezcla completa con stems. También remoto: me mandas los archivos desde donde estés.</p><p class="price">Desde <b>$125</b></p><span class="cta">CONSULTA GRATIS →</span></a>
+<a class="card lk" href="https://cal.com/andresmelz/consulta" aria-label="Mezcla y master: consulta gratis"><h3 class="serif">Mezcla y master</h3><p class="d">Tu canción mezclada y masterizada, lista para subir a plataformas.</p><p class="price">Desde <b>$175</b></p><span class="cta">CONSULTA GRATIS →</span></a>
+<a class="card lk" href="https://cal.com/andresmelz/consulta" aria-label="Producción: consulta gratis"><h3 class="serif">Producción</h3><p class="d">Beat a la medida, hecho para tu canción.</p><p class="price">Desde <b>$450</b></p><span class="cta">CONSULTA GRATIS →</span></a>
 </div>
 <div style="display:flex;flex-direction:column;gap:20px">
 <p class="lbl">PAQUETES</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-<article class="pack"><div class="t"><h3 class="serif">Single</h3><p class="price">Desde <b>$250</b></p></div><p style="font-size:15px;line-height:1.6;color:var(--sil)">2 horas de grabación, mezcla y master de voces, y 2 rondas de revisiones. Tú traes el beat. Con beat a la medida: $650.</p></article>
-<article class="pack"><div class="t"><h3 class="serif">EP · 3 canciones</h3><p class="price">Desde <b>$650</b></p></div><p style="font-size:15px;line-height:1.6;color:var(--sil)">8 horas de grabación y mezcla y master de voces para las 3 canciones. Con producción completa (3 beats a la medida): $1,700.</p></article>
+<a class="pack lk" href="https://cal.com/andresmelz/single" aria-label="Single: reservar"><div class="t"><h3 class="serif">Single</h3><p class="price">Desde <b>$250</b></p></div><p style="font-size:15px;line-height:1.6;color:var(--sil)">2 horas de grabación, mezcla y master de voces, y 2 rondas de revisiones. Tú traes el beat. Con beat a la medida: $650.</p><span class="cta">RESERVAR →</span></a>
+<a class="pack lk" href="https://cal.com/andresmelz/consulta" aria-label="EP · 3 canciones: consulta gratis"><div class="t"><h3 class="serif">EP · 3 canciones</h3><p class="price">Desde <b>$650</b></p></div><p style="font-size:15px;line-height:1.6;color:var(--sil)">8 horas de grabación y mezcla y master de voces para las 3 canciones. Con producción completa (3 beats a la medida): $1,700.</p><span class="cta">CONSULTA GRATIS →</span></a>
 </div>
 </div>
 </div>
