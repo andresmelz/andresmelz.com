@@ -51,6 +51,15 @@ video{width:100%;max-width:340px;border-radius:10px;display:block;background:#00
 dl{margin:0;display:flex;flex-direction:column;gap:20px}dd{margin:6px 0 0;font-size:17px}
 @media (max-width:600px){.wrap{padding:0 20px}.sec{padding-top:64px;padding-bottom:64px}}
 
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.srch{flex:1 1 300px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--mut)}
+.srch:focus-within{border-color:var(--sil)}
+.srch input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;outline:none;height:46px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sort{display:flex;align-items:center;gap:10px}
+.sort select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+li.none{padding:24px 0;color:var(--mut);font-size:15px}
+
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .f{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sil);font:500 12px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
 .f.on,.f:hover{border-color:var(--ink);color:var(--ink)}
@@ -188,8 +197,13 @@ body.has-bar{padding-bottom:120px}
 <div class="h2"><i aria-hidden="true"></i><h2 class="serif">BEATS</h2></div>
 <p style="font-size:16px;line-height:1.6;color:var(--mut);max-width:680px"><strong style="color:var(--ink);font-weight:600">Bájalos gratis con tag para componer.</strong> Solo te pido tu email. Cuando vayas a grabar en serio o a subir la canción, compras la licencia y te llegan los archivos sin tag y el acuerdo por email. ¿Lo quieres a la medida? <a class="u" href="https://cal.com/andresmelz/consulta">Hablemos</a>.</p>
 </div>
+<div class="tools">
+<label class="srch"><span class="sr">Buscar beat</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="bq" type="search" placeholder="Buscar por nombre, género, BPM o key" autocomplete="off"></label>
+<label class="sort"><span class="lbl">ORDEN</span><select id="bs" aria-label="Ordenar beats"><option value="new">Recientes</option><option value="az">A → Z</option><option value="za">Z → A</option><option value="bpm">BPM ↑</option><option value="bpmd">BPM ↓</option></select></label>
+</div>
 <div class="filters" role="group" aria-label="Filtrar por género"><button type="button" class="f on" data-g="*">Todos</button><button type="button" class="f" data-g="R&amp;B">R&amp;B</button><button type="button" class="f" data-g="Perreo">Perreo</button><button type="button" class="f" data-g="Jerk Trap">Jerk Trap</button><button type="button" class="f" data-g="Sexy Drill">Sexy Drill</button><button type="button" class="f" data-g="House">House</button></div>
-<ul class="beats">
+<ul class="beats" id="bl">
+<li class="none" id="b0" hidden>No hay beats con esa búsqueda.</li>
 <li class="beat" data-genre="R&amp;B" data-i="0" data-src="media/beats/me-puse-pa-ti-85bpm-g-min.mp3" data-title="Me Puse Pa Ti">
 <button type="button" class="play" aria-label="Escuchar Me Puse Pa Ti"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
 <div class="bi"><span class="serif bt">Me Puse Pa Ti</span><span class="bm">R&B · 85 BPM · G#m</span></div>
@@ -447,7 +461,14 @@ p.addEventListener('loadedmetadata',function(){dur.textContent=fmt(p.duration);}
 p.addEventListener('timeupdate',function(){if(!drag&&p.duration){pos.value=p.currentTime/p.duration*100;}cur.textContent=fmt(p.currentTime);});
 pos.addEventListener('input',function(){drag=true;if(p.duration)cur.textContent=fmt(pos.value/100*p.duration);});
 pos.addEventListener('change',function(){if(p.duration)p.currentTime=pos.value/100*p.duration;drag=false;});
-document.querySelectorAll('.f').forEach(function(f){f.addEventListener('click',function(){document.querySelectorAll('.f').forEach(function(x){x.classList.remove('on')});f.classList.add('on');var g=f.dataset.g;document.querySelectorAll('.beat').forEach(function(r){r.hidden=!(g==='*'||r.dataset.genre===g)});});});
+var G='*',bl=document.getElementById('bl'),bq=document.getElementById('bq'),bs=document.getElementById('bs'),b0=document.getElementById('b0');
+function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function apply(){var q=norm(bq.value).trim(),n=0;document.querySelectorAll('.beat').forEach(function(r){var txt=norm(r.dataset.title+' '+r.querySelector('.bm').textContent);var ok=(G==='*'||r.dataset.genre===G)&&(!q||q.split(/\s+/).every(function(w){return txt.indexOf(w)>-1}));r.hidden=!ok;if(ok)n++;});b0.hidden=n>0;}
+function sortL(){var rs=Array.prototype.slice.call(document.querySelectorAll('.beat')),m=bs.value;function bpm(r){var x=(r.querySelector('.bm').textContent.match(/(\d+) BPM/)||[])[1];return x?+x:(m==='bpm'?1e9:-1);}
+rs.sort(function(a,b){if(m==='az')return a.dataset.title.localeCompare(b.dataset.title,'es');if(m==='za')return b.dataset.title.localeCompare(a.dataset.title,'es');if(m==='bpm')return bpm(a)-bpm(b);if(m==='bpmd')return bpm(b)-bpm(a);return (+a.dataset.i)-(+b.dataset.i);});
+rs.forEach(function(r){bl.appendChild(r);});}
+bq.addEventListener('input',apply);bs.addEventListener('change',sortL);
+document.querySelectorAll('.f').forEach(function(f){f.addEventListener('click',function(){document.querySelectorAll('.f').forEach(function(x){x.classList.remove('on')});f.classList.add('on');G=f.dataset.g;apply();});});
 })();
 </script>
 <script>
