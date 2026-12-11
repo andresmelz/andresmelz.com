@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split sheet gratis — Andrés Melz</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Crea el split sheet de tu canción en un minuto: quién escribió, quién produjo y cuánto le toca a cada uno. Bájalo en PDF listo para firmar.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#121212;--card:#1C1C1E;--ink:#E6E7E9;--sil:#B9BEC5;--mut:#A3A6AB;--line:#3A3A3E;--wine:#7A1F2E;--ok:#7FB48A;--bad:#E07A7A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--sil)}a:hover{color:var(--ink)}
+.serif{font-family:'Bodoni Moda',Georgia,serif;font-weight:600}
+.wrap{max-width:1000px;margin:0 auto;padding:0 32px}
+@media (max-width:600px){.wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header .wrap{padding-top:24px;padding-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header a{text-decoration:none;font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 12px;text-wrap:balance}
+.lead{color:var(--mut);max-width:620px;margin:0 0 36px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:20px}
+.card h2{font-family:'Bodoni Moda',Georgia,serif;font-size:22px;margin:0 0 16px;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--sil)}label>input,label>select{display:block;margin-top:6px}
+input,select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#141416;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 12px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--sil);outline-offset:1px}
+.opt{color:var(--mut);font-weight:400}
+.p{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.p:first-child{border-top:0;padding-top:0;margin-top:0}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}
+.ph b{font-size:15px}
+.pct{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:14px}
+.pct input{font-size:20px;font-weight:600;text-align:right}
+button{font:600 12px Inter,system-ui,sans-serif;letter-spacing:2px;border-radius:4px;min-height:44px;padding:0 18px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);min-height:52px;padding:0 28px;font-size:13px}
+button.solid:disabled{opacity:.35;cursor:not-allowed}
+button.x{border:0;color:var(--mut);letter-spacing:0;font-size:13px;padding:0 8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:4px 0 8px}
+.meter{display:flex;flex-direction:column;gap:8px}
+.meter .top{display:flex;justify-content:space-between;font-size:14px}
+.meter .num{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#2a2a2e;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sil);width:0;transition:width .2s}
+.ok .num{color:var(--ok)}.ok .bar i{background:var(--ok)}
+.bad .num{color:var(--bad)}.bad .bar i{background:var(--bad)}
+.msg{font-size:14px;color:var(--mut);min-height:22px}
+.chk{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:44px}
+.chk input{width:20px;height:20px;min-height:0;margin:0}
+.note{font-size:13px;color:var(--mut);margin-top:28px;max-width:680px}
+footer{border-top:1px solid #ffffff1a;margin-top:56px}
+footer .wrap{padding-top:28px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="../" class="serif" style="font-size:18px;color:var(--ink)">ANDRÉS MELZ</a>
+<a href="../#beats">BEATS</a>
+</div></header>
+
+<main class="wrap">
+<h1 class="serif">Split sheet gratis</h1>
+<p class="lead">Antes de sacar la canción, dejen claro quién escribió, quién produjo y cuánto le toca a cada uno. Llénalo aquí y bájalo en PDF listo para firmar.</p>
+
+<form id="f" novalidate>
+<div class="card">
+<h2>La canción</h2>
+<div class="g">
+<label>Título de la canción<input id="t" required placeholder="Ej. 444"></label>
+<label>Artista principal<input id="a" placeholder="Ej. White Wolf"></label>
+<label>Fecha del acuerdo<input id="d" type="date"></label>
+<label>ISRC <span class="opt">(opcional)</span><input id="isrc" placeholder="Ej. USXXX2600001"></label>
+</div>
+<div class="g" style="margin-top:14px">
+<label>Beat o sample usado <span class="opt">(opcional)</span><input id="beat" placeholder="Nombre del beat"></label>
+<label>Productor del beat <span class="opt">(opcional)</span><input id="beatby" placeholder="Ej. Andrés Melz"></label>
+<label>Licencia del beat <span class="opt">(opcional)</span><select id="lic"><option value="">—</option><option>MP3</option><option>WAV</option><option>Stems</option><option>Exclusiva</option><option>Hecho a la medida</option><option>Otra</option></select></label>
+</div>
+</div>
+
+<div class="card">
+<h2>Quién participó</h2>
+<div id="ps"></div>
+<div class="row" style="margin-top:18px">
+<button type="button" id="add">+ AÑADIR PERSONA</button>
+<button type="button" id="eq">REPARTIR IGUAL</button>
+<label class="chk"><input type="checkbox" id="mst"> Incluir % del master</label>
+</div>
+</div>
+
+<div class="card">
+<h2>Totales</h2>
+<div class="tot">
+<div class="meter" id="mc"><div class="top"><span>Composición (publishing)</span><span class="num" id="nc">0%</span></div><div class="bar"><i id="bc"></i></div></div>
+<div class="meter" id="mm" hidden><div class="top"><span>Master</span><span class="num" id="nm">0%</span></div><div class="bar"><i id="bm"></i></div></div>
+</div>
+<p class="msg" id="msg"></p>
+<div class="row" style="margin-top:12px">
+<button type="submit" class="solid" id="go" disabled>BAJAR PDF PARA FIRMAR</button>
+<button type="button" id="clr" class="x">Empezar de nuevo</button>
+</div>
+</div>
+</form>
+
+<p class="note">Esto es una plantilla para que todos queden de acuerdo por escrito. No es asesoría legal. Cada persona debe registrar su parte en su PRO (ASCAP, BMI, etc.) con los mismos porcentajes. Lo que escribes se guarda solo en tu navegador.</p>
+</main>
+
+<footer><div class="wrap">
+<span>¿Necesitas beat, grabación o mezcla?</span>
+<span><a href="../#beats">Beats</a> · <a href="https://cal.com/andresmelz">Reservar sesión</a></span>
+</div></footer>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+{
+const ROLES=['Compositor/a','Letrista','Productor/a','Compositor/a y productor/a','Arreglista','Músico','Otro'];
+const PROS=['','ASCAP','BMI','SESAC','GMR','SGAE','SACM','SAYCO','Otra','Ninguna'];
+const K='am_split_v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const blank=()=>({n:'',art:'',r:ROLES[0],pro:'',ipi:'',pub:'',em:'',c:'',m:''});
+let S={t:'',a:'',d:today(),isrc:'',beat:'',beatby:'',lic:'',mst:false,ps:[blank(),blank()]};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&Array.isArray(s.ps))S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+
+function draw(){
+$('ps').innerHTML=S.ps.map((p,i)=>`<div class="p" data-i="${i}">
+<div class="ph"><b>Persona ${i+1}</b>${S.ps.length>1?`<button type="button" class="x" data-del="${i}">Quitar</button>`:''}</div>
+<div class="g">
+<label>Nombre legal<input data-k="n" value="${esc(p.n)}" placeholder="Como sale en su ID"></label>
+<label>Nombre artístico <span class="opt">(opcional)</span><input data-k="art" value="${esc(p.art)}"></label>
+<label>Rol<select data-k="r">${ROLES.map(r=>`<option${r===p.r?' selected':''}>${r}</option>`).join('')}</select></label>
+<label>PRO<select data-k="pro">${PROS.map(r=>`<option value="${r}"${r===p.pro?' selected':''}>${r||'—'}</option>`).join('')}</select></label>
+<label>IPI / CAE <span class="opt">(opcional)</span><input data-k="ipi" inputmode="numeric" value="${esc(p.ipi)}"></label>
+<label>Editorial <span class="opt">(opcional)</span><input data-k="pub" value="${esc(p.pub)}"></label>
+<label>Email <span class="opt">(opcional)</span><input data-k="em" type="email" value="${esc(p.em)}"></label>
+</div>
+<div class="pct">
+<label>% composición<input data-k="c" inputmode="decimal" value="${esc(p.c)}" placeholder="0"></label>
+${S.mst?`<label>% master<input data-k="m" inputmode="decimal" value="${esc(p.m)}" placeholder="0"></label>`:''}
+</div></div>`).join('');
+}
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+const sum=k=>Math.round(S.ps.reduce((a,p)=>a+num(p[k]),0)*100)/100;
+function check(){
+const c=sum('c'),m=sum('m');
+const set=(box,n,b,v)=>{n.textContent=v+'%';b.style.width=Math.min(v,100)+'%';box.classList.toggle('ok',v===100);box.classList.toggle('bad',v!==100&&v>0);};
+set($('mc'),$('nc'),$('bc'),c);$('mm').hidden=!S.mst;if(S.mst)set($('mm'),$('nm'),$('bm'),m);
+const errs=[];
+if(!S.t.trim())errs.push('Falta el título de la canción.');
+if(S.ps.some(p=>!p.n.trim()))errs.push('Falta el nombre legal de alguien.');
+if(c!==100)errs.push(`La composición suma ${c}%, tiene que dar 100%.`);
+if(S.mst&&m!==100)errs.push(`El master suma ${m}%, tiene que dar 100%.`);
+$('msg').textContent=errs.length?errs[0]:'Todo cuadra. Ya lo puedes bajar.';
+$('go').disabled=errs.length>0;
+}
+function syncTop(){['t','a','d','isrc','beat','beatby','lic'].forEach(k=>{$(k).value=S[k]||''});$('mst').checked=!!S.mst;}
+
+['t','a','d','isrc','beat','beatby','lic'].forEach(k=>$(k).addEventListener('input',()=>{S[k]=$(k).value;save();check();}));
+$('lic').addEventListener('change',()=>{S.lic=$('lic').value;save();});
+$('mst').addEventListener('change',()=>{S.mst=$('mst').checked;save();draw();check();});
+$('ps').addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;const i=+el.closest('.p').dataset.i;S.ps[i][k]=el.value;save();check();});
+$('ps').addEventListener('change',e=>{const el=e.target,k=el.dataset.k;if(!k||el.tagName!=='SELECT')return;const i=+el.closest('.p').dataset.i;S.ps[i][k]=el.value;save();});
+$('ps').addEventListener('click',e=>{const d=e.target.dataset.del;if(d===undefined)return;S.ps.splice(+d,1);save();draw();check();});
+$('add').addEventListener('click',()=>{S.ps.push(blank());save();draw();check();const l=document.querySelectorAll('.p');l[l.length-1].querySelector('input').focus();});
+$('eq').addEventListener('click',()=>{const n=S.ps.length,base=Math.floor(10000/n)/100,rest=Math.round((100-base*n)*100)/100;S.ps.forEach((p,i)=>{const v=String(i===0?Math.round((base+rest)*100)/100:base);p.c=v;if(S.mst)p.m=v;});save();draw();check();});
+$('clr').addEventListener('click',()=>{if($('clr').dataset.sure){S={t:'',a:'',d:today(),isrc:'',beat:'',beatby:'',lic:'',mst:false,ps:[blank(),blank()]};save();syncTop();draw();check();$('clr').textContent='Empezar de nuevo';delete $('clr').dataset.sure;}else{$('clr').dataset.sure='1';$('clr').textContent='¿Seguro? Toca otra vez para borrar todo';}});
+
+function fmtDate(s){if(!s)return'';const[y,m,d]=s.split('-').map(Number);const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];return`${d} de ${M[m-1]} de ${y}`;}
+
+$('f').addEventListener('submit',e=>{
+e.preventDefault();check();if($('go').disabled)return;
+if(!window.jspdf){$('msg').textContent='No cargó el generador de PDF. Revisa tu conexión y recarga la página.';return;}
+const doc=new window.jspdf.jsPDF({unit:'pt',format:'letter'});
+const W=612,L=54,R=W-54;let y=64;
+const line=(yy)=>{doc.setDrawColor(200);doc.line(L,yy,R,yy)};
+const need=h=>{if(y+h>740){doc.addPage();y=64;}};
+doc.setFont('times','bold');doc.setFontSize(26);doc.text('SPLIT SHEET',L,y);
+doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(110);doc.text('Acuerdo de división de derechos',L,y+16);
+doc.setTextColor(0);y+=44;
+const info=[['Canción',S.t],['Artista principal',S.a],['Fecha',fmtDate(S.d)],['ISRC',S.isrc]];
+if(S.beat||S.beatby)info.push(['Beat / sample',[S.beat,S.beatby&&('prod. '+S.beatby),S.lic&&('licencia '+S.lic)].filter(Boolean).join(' · ')]);
+doc.setFontSize(11);
+info.filter(r=>r[1]).forEach(([k,v])=>{doc.setFont('helvetica','bold');doc.text(k,L,y);doc.setFont('helvetica','normal');const t=doc.splitTextToSize(String(v),R-L-130);doc.text(t,L+130,y);y+=16*t.length+2;});
+y+=14;
+const cols=S.mst?[['Nombre',140],['Rol',100],['PRO / IPI',85],['Editorial',70],['% Comp.',55],['% Master',58]]:[['Nombre',165],['Rol',115],['PRO / IPI',100],['Editorial',80],['% Comp.',55]];
+const tw=R-L,scale=tw/cols.reduce((a,c)=>a+c[1],0);cols.forEach(c=>c[1]*=scale);
+const head=()=>{doc.setFillColor(28,28,30);doc.rect(L,y-12,tw,20,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(9);let x=L+6;cols.forEach(([h,w],i)=>{const right=i>=4;doc.text(h,right?x+w-12:x,y+1,right?{align:'right'}:undefined);x+=w;});doc.setTextColor(0);y+=20;};
+head();doc.setFont('helvetica','normal');doc.setFontSize(10);
+S.ps.forEach(p=>{
+const cells=[[p.n,p.art?'"'+p.art+'"':'',p.em].filter(Boolean).join('\n'),p.r,[p.pro,p.ipi&&('IPI '+p.ipi)].filter(Boolean).join('\n')||'—',p.pub||'—',num(p.c)+'%'];
+if(S.mst)cells.push(num(p.m)+'%');
+const wr=cells.map((c,i)=>doc.splitTextToSize(String(c),cols[i][1]-12));
+const h=Math.max(...wr.map(w=>w.length))*13+10;
+need(h+4);if(y===64)head();
+let x=L+6;wr.forEach((w,i)=>{const right=i>=4;doc.text(w,right?x+cols[i][1]-12:x,y,right?{align:'right'}:undefined);x+=cols[i][1];});
+y+=h-4;line(y-6);y+=6;
+});
+doc.setFont('helvetica','bold');let x=L+6;cols.forEach(([h,w],i)=>{if(i===0)doc.text('Total',x,y);if(i===4)doc.text(sum('c')+'%',x+w-12,y,{align:'right'});if(i===5)doc.text(sum('m')+'%',x+w-12,y,{align:'right'});x+=w;});
+y+=28;doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(60);
+const legal=doc.splitTextToSize(`Las personas abajo firmantes acuerdan que los porcentajes de composición${S.mst?' y de master':''} indicados arriba son la división correcta de la canción "${S.t}". Cada una se compromete a registrar su parte con estos mismos porcentajes en su sociedad de gestión (PRO) y con su editorial. Cualquier cambio a este acuerdo tiene que hacerse por escrito y firmarse por todas las partes.`,tw);
+need(legal.length*12+10);doc.text(legal,L,y);y+=legal.length*12+30;doc.setTextColor(0);
+const colW=(tw-30)/2;
+S.ps.forEach((p,i)=>{const cx=i%2===0?L:L+colW+30;if(i%2===0)need(70);doc.setDrawColor(0);doc.line(cx,y,cx+colW,y);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text(p.n||'',cx,y+14);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90);doc.text('Firma · '+p.r+' · Fecha: ____________',cx,y+27);doc.setTextColor(0);if(i%2===1||i===S.ps.length-1)y+=62;});
+const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(140);doc.text('Hecho en andresmelz.com/split · Plantilla, no es asesoría legal.',L,770);doc.text(i+' / '+pages,R,770,{align:'right'});}
+const fname='Split sheet - '+(S.t.trim()||'cancion').replace(/[\\/:*?"<>|]/g,'')+'.pdf';
+doc.save(fname);
+$('msg').textContent='Listo. Revisa tus descargas: '+fname;
+try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'split-pdf',event:true});}catch(err){}
+});
+
+syncTop();draw();check();
+}
+</script>
+<script data-goatcounter="https://andresmelz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
