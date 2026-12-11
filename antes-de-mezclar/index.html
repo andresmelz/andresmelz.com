@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de mandar a mezclar — checklist gratis | Andrés Melz</title>
+<meta name="description" content="Checklist para preparar tu canción antes de mandarla a mezclar: cómo exportar las voces y los stems, cómo nombrar los archivos y qué información mandar.">
+<meta property="og:title" content="Antes de mandar a mezclar — Andrés Melz">
+<meta property="og:description" content="Checklist para exportar voces y stems, nombrar archivos y mandar todo listo para mezcla.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#121212;--card:#1C1C1E;--ink:#E6E7E9;--sil:#B9BEC5;--mut:#A3A6AB;--line:#3A3A3E;--wine:#7A1F2E;--ok:#7FB48A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--sil)}a:hover{color:var(--ink)}
+.serif{font-family:'Bodoni Moda',Georgia,serif;font-weight:600}
+.wrap{max-width:860px;margin:0 auto;padding:0 32px}
+@media (max-width:600px){.wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header .wrap{padding-top:24px;padding-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header a{text-decoration:none;font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 12px;text-wrap:balance}
+h2{font-family:'Bodoni Moda',Georgia,serif;font-size:24px;font-weight:600;margin:0 0 6px}
+.lead{color:var(--mut);max-width:640px;margin:0 0 28px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:20px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+button,.btn{font:600 12px Inter,system-ui,sans-serif;letter-spacing:2px;border-radius:4px;min-height:44px;padding:0 18px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink);display:inline-flex;align-items:center;text-decoration:none}
+.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}.solid:hover{background:#fff;color:var(--bg)}
+button:focus-visible,input:focus,textarea:focus{outline:2px solid var(--sil);outline-offset:1px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="../" class="serif" style="font-size:18px;color:var(--ink)">ANDRÉS MELZ</a>
+<a href="https://cal.com/andresmelz/consulta">CONSULTA GRATIS</a>
+</div></header>
+
+<main class="wrap">
+<h1 class="serif">Antes de mandar a mezclar</h1>
+<p class="lead">Si los archivos llegan bien preparados, la mezcla sale mejor y más rápido. Marca cada paso según lo vas haciendo; la lista se guarda en tu navegador.</p>
+
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.seg button{letter-spacing:1px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.prog .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.prog b{font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#2a2a2e;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sil);transition:width .25s}
+.done .bar i{background:var(--ok)}.done b{color:var(--ok)}
+ul.ck{list-style:none;margin:0;padding:0}
+ul.ck li{border-top:1px solid var(--line)}ul.ck li:first-child{border-top:0}
+ul.ck label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;cursor:pointer}
+ul.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}
+ul.ck strong{display:block;font-weight:600}
+ul.ck span{color:var(--mut);font-size:15px}
+ul.ck input:checked~div strong{color:var(--mut);text-decoration:line-through;text-decoration-color:#ffffff40}
+code{font:14px ui-monospace,Menlo,monospace;background:#141416;border:1px solid var(--line);border-radius:3px;padding:1px 6px;overflow-wrap:anywhere}
+</style>
+<div class="seg" role="group" aria-label="Qué vas a mandar">
+<button type="button" data-m="voz" aria-pressed="true">Voces sobre un beat</button>
+<button type="button" data-m="full" aria-pressed="false">Mezcla completa con stems</button>
+</div>
+<div class="prog" id="prog"><div class="top"><span>Tu progreso</span><b id="pn">0 de 0</b></div><div class="bar"><i id="pb"></i></div></div>
+<div id="secs"></div>
+
+<style>
+.names{display:grid;gap:6px;margin-top:10px}
+.names div{display:flex;flex-direction:column;gap:2px;font-size:15px;padding:6px 0}.names code{align-self:flex-start}
+.names em{color:var(--mut);font-style:normal;font-size:13px}
+</style>
+<div class="card">
+<h2>Cómo nombrar los archivos</h2>
+<p class="sub">Número, qué es y quién lo canta. Sin "Audio 1", sin "final final 2".</p>
+<div class="names">
+<div><code>01 Lead - Nombre.wav</code><em>la voz principal</em></div>
+<div><code>02 Dobles - Nombre.wav</code><em>dobles y unísonos</em></div>
+<div><code>03 Adlibs - Nombre.wav</code><em>adlibs y gritos</em></div>
+<div><code>04 Coros - Nombre.wav</code><em>armonías y coros</em></div>
+<div><code>05 Lead - Feat.wav</code><em>la voz del invitado</em></div>
+<div><code>10 Beat.wav</code><em>el beat en estéreo, o los stems: 11 Kick, 12 808, 13 Snare…</em></div>
+<div><code>Referencia - Artista - Canción.mp3</code><em>cómo quieres que suene</em></div>
+<div><code>Rough mix.mp3</code><em>tu demo como lo tienes ahora</em></div>
+</div>
+</div>
+
+<style>
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.f label{display:block;font-size:13px;color:var(--sil)}
+.f input,.f textarea{display:block;margin-top:6px;width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#141416;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 12px}
+.f textarea{min-height:88px;resize:vertical}
+pre{white-space:pre-wrap;background:#141416;border:1px solid var(--line);border-radius:6px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--sil);margin:16px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ok{color:var(--ok);font-size:14px}
+</style>
+<div class="card f">
+<h2>Cómo mandármelo</h2>
+<p class="sub">Mete todo en un .zip y súbelo a WeTransfer, Google Drive o Dropbox. Mándame el link con este mensaje a <b>andres@melzbeats.com</b>, o por DM en Instagram.</p>
+<div class="g">
+<label>Canción<input id="mt" placeholder="Título"></label>
+<label>Artista(s)<input id="ma" placeholder="Nombre artístico"></label>
+<label>BPM<input id="mb" inputmode="decimal" placeholder="Ej. 92"></label>
+<label>Key<input id="mk" placeholder="Ej. G#m"></label>
+</div>
+<div class="g" style="margin-top:12px">
+<label>Referencia (link)<input id="mr" placeholder="Spotify o YouTube"></label>
+<label>Link de los archivos<input id="ml" placeholder="WeTransfer, Drive…"></label>
+</div>
+<label style="margin-top:12px">Notas para la mezcla<textarea id="mn" placeholder="Ej. quiero la voz bien al frente, el 808 pesado, adlibs con delay"></textarea></label>
+<pre id="msg"></pre>
+<div class="row"><button type="button" class="solid" id="cp">COPIAR MENSAJE</button><span class="ok" id="cpok" role="status"></span></div>
+</div>
+
+<style>
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:center;background:var(--wine);border:0;color:#fff}
+.cta p{margin:0}.cta .btn{border-color:#fff;color:#fff}.cta .solid{background:#fff;color:var(--wine);border-color:#fff}
+</style>
+<div class="card cta">
+<div><h2 style="color:#fff">¿Listo?</h2><p>Mezcla desde $125 y mezcla y master desde $175.<span id="promo"> En diciembre, 15% en tu primera mezcla.</span></p></div>
+<div class="row"><a class="btn solid" href="https://cal.com/andresmelz/consulta" data-goatcounter-click="mezcla-guia-consulta">CONSULTA GRATIS</a><a class="btn" href="../#servicios">VER PRECIOS</a></div>
+</div>
+</main>
+
+<footer style="border-top:1px solid #ffffff1a;margin-top:40px"><div class="wrap" style="padding-top:24px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;color:var(--mut)">
+<span>© 2026 Andrés Melz</span>
+<span><a href="../#beats">Beats</a> · <a href="../split/">Split sheet gratis</a></span>
+</div></footer>
+
+<script>
+{
+const S=[
+{t:'Las voces',d:'Lo más importante de la canción. Que lleguen limpias.',m:'*',i:[
+['Exporta cada pista de voz por separado','Lead, dobles, adlibs y coros, cada uno en su archivo. No juntes todo en una sola pista.'],
+['Sin efectos','Nada de reverb, delay, EQ, compresor ni plugins. Si un efecto es parte del sonido (un delay que va con la letra), manda las dos: la seca y la que tiene el efecto.'],
+['¿Auto-Tune? Manda las dos versiones','Si grabaste con Auto-Tune, manda la voz con tune y la voz cruda, y dime la key. Así puedo afinar mejor si hace falta.'],
+['Que no esté clipeando','Los picos de la voz deben quedar por debajo de 0 dB, idealmente alrededor de -6 dB. Si la grabación salió roja, no se puede arreglar en la mezcla.'],
+['Limpia lo que no va','Quita respiraciones exageradas, golpes, toses y ruido entre frases, o márcamelos en las notas.']]},
+{t:'El beat',d:'',m:'voz',i:[
+['Manda el beat en WAV','El mismo beat que usaste para grabar, en WAV, no un MP3 bajado de YouTube.'],
+['Si tienes los stems del beat, mándalos también','Con stems puedo hacer espacio para la voz (bajar un sinte, apretar el 808). Si no los tienes, se puede mezclar igual con el beat en estéreo.']]},
+{t:'Los stems',d:'Cada instrumento en su archivo.',m:'full',i:[
+['Exporta cada instrumento por separado','Kick, 808, snare, hats, percusión, melodías, FX… cada uno en su WAV.'],
+['Sin procesamiento en el master','Apaga cualquier limitador, compresor o EQ en el canal master antes de exportar.'],
+['Deja los efectos de sonido si son parte del instrumento','Si el reverb o la distorsión de un sinte es su sonido, déjalo. Lo que sea "mezcla" (EQ para que pegue, compresión del bus), quítalo.'],
+['Agrupa lo que tenga sentido','Si tienes 12 pistas de hats, júntalas en una. Menos de 40 pistas en total es ideal.']]},
+{t:'El formato',d:'Todo igual, para que encaje solo.',m:'*',i:[
+['WAV, 24-bit, a 44.1 o 48 kHz','La misma frecuencia en la que grabaste la sesión. Nada de MP3 para las pistas.'],
+['Todos los archivos empiezan en el mismo punto','Desde el compás 1 o 0:00, aunque la pista esté en silencio al principio. Así todo cae en su sitio cuando lo abro.'],
+['Todos duran lo mismo','Exporta desde el principio hasta el final de la canción completa, incluyendo el último sonido.']]},
+{t:'La información',d:'Lo que necesito para arrancar sin preguntarte.',m:'*',i:[
+['BPM y key de la canción','Si no la sabes, no pasa nada, dímelo.'],
+['Una canción de referencia','Un tema que suene como quieres que suene el tuyo. Ayuda más que cualquier explicación.'],
+['Tu rough mix','Tu demo como lo tienes ahora, en MP3. Así sé qué te gusta de cómo está.'],
+['Notas de lo que quieres','Qué te gusta, qué no te gusta, si hay partes donde la voz se pierde, si quieres algo específico.']]}
+];
+const $=id=>document.getElementById(id);
+const K='am_mix_v1';
+let st={m:'voz',c:{},f:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.c)st=Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===st.m)));
+const secs=S.filter(s=>s.m==='*'||s.m===st.m);
+$('secs').innerHTML=secs.map(s=>`<div class="card"><h2>${s.t}</h2>${s.d?`<p class="sub">${s.d}</p>`:''}<ul class="ck">${s.i.map(([a,b])=>{const id=s.t+'|'+a;return`<li><label><input type="checkbox" data-id="${esc(id)}"${st.c[id]?' checked':''}><div><strong>${a}</strong><span>${b}</span></div></label></li>`}).join('')}</ul></div>`).join('');
+prog();
+}
+function prog(){
+const all=[...document.querySelectorAll('#secs input')],n=all.filter(i=>i.checked).length;
+$('pn').textContent=n===all.length?'¡Todo listo!':`${n} de ${all.length}`;
+$('pb').style.width=(all.length?n/all.length*100:0)+'%';
+$('prog').classList.toggle('done',n===all.length);
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.m=b.dataset.m;save();draw();msg();}));
+$('secs').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)st.c[id]=1;else delete st.c[id];save();prog();});
+const F=['mt','ma','mb','mk','mr','ml','mn'];
+function msg(){
+const v=k=>(st.f[k]||'').trim();
+const L=[`Saludos Andrés, te mando ${st.m==='voz'?'las voces':'los stems'} para ${st.m==='voz'?'mezcla':'mezcla completa'}.`,'',
+`Canción: ${v('mt')||'—'}`,`Artista(s): ${v('ma')||'—'}`,`BPM: ${v('mb')||'—'}`,`Key: ${v('mk')||'—'}`,`Referencia: ${v('mr')||'—'}`,`Archivos: ${v('ml')||'—'}`];
+if(v('mn'))L.push('','Notas: '+v('mn'));
+$('msg').textContent=L.join('\n');return L.join('\n');
+}
+F.forEach(k=>{$(k).value=st.f[k]||'';$(k).addEventListener('input',()=>{st.f[k]=$(k).value;save();msg();});});
+$('cp').addEventListener('click',()=>{const t=msg();const done=()=>{$('cpok').textContent='Copiado. Pégalo en el email o el DM.';};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>{sel();});}else sel();
+function sel(){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cpok').textContent='Seleccionado: cópialo con Copiar.';}
+try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'mezcla-guia-copiar',event:true});}catch(e){}
+});
+draw();msg();
+if(Date.now()>=Date.parse('2027-01-01T00:00:00-04:00'))$('promo').remove();
+}
+</script>
+<script data-goatcounter="https://andresmelz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
