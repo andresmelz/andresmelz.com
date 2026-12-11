@@ -72,7 +72,7 @@ footer .wrap{padding-top:28px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <h2>La canción</h2>
 <div class="g">
 <label>Título de la canción<input id="t" required placeholder="Ej. 444"></label>
-<label>Artista principal<input id="a" placeholder="Ej. White Wolf"></label>
+<label>Artista(s)<input id="a" placeholder="Ej. Andrés Melz, AlMV"></label>
 <label>Fecha del acuerdo<input id="d" type="date"></label>
 <label>ISRC <span class="opt">(opcional)</span><input id="isrc" placeholder="Ej. USXXX2600001"></label>
 </div>
@@ -124,7 +124,7 @@ const K='am_split_v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const blank=()=>({n:'',art:'',r:ROLES[0],pro:'',ipi:'',pub:'',em:'',c:'',m:''});
+const blank=()=>({n:'',art:'',r:ROLES[0],pro:'',ipi:'',pub:'',pipi:'',em:'',c:'',m:''});
 let S={t:'',a:'',d:today(),isrc:'',beat:'',beatby:'',lic:'',mst:false,ps:[blank(),blank()]};
 try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&Array.isArray(s.ps))S=Object.assign(S,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -139,6 +139,7 @@ $('ps').innerHTML=S.ps.map((p,i)=>`<div class="p" data-i="${i}">
 <label>PRO<select data-k="pro">${PROS.map(r=>`<option value="${r}"${r===p.pro?' selected':''}>${r||'—'}</option>`).join('')}</select></label>
 <label>IPI / CAE <span class="opt">(opcional)</span><input data-k="ipi" inputmode="numeric" value="${esc(p.ipi)}"></label>
 <label>Editorial <span class="opt">(opcional)</span><input data-k="pub" value="${esc(p.pub)}"></label>
+<label>IPI de la editorial <span class="opt">(opcional)</span><input data-k="pipi" inputmode="numeric" value="${esc(p.pipi||'')}"></label>
 <label>Email <span class="opt">(opcional)</span><input data-k="em" type="email" value="${esc(p.em)}"></label>
 </div>
 <div class="pct">
@@ -184,17 +185,17 @@ const need=h=>{if(y+h>740){doc.addPage();y=64;}};
 doc.setFont('times','bold');doc.setFontSize(26);doc.text('SPLIT SHEET',L,y);
 doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(110);doc.text('Acuerdo de división de derechos',L,y+16);
 doc.setTextColor(0);y+=44;
-const info=[['Canción',S.t],['Artista principal',S.a],['Fecha',fmtDate(S.d)],['ISRC',S.isrc]];
+const info=[['Canción',S.t],[S.a.includes(',')||/\s(&|x|y|feat\.?|ft\.?)\s/i.test(S.a)?'Artistas':'Artista',S.a],['Fecha',fmtDate(S.d)],['ISRC',S.isrc]];
 if(S.beat||S.beatby)info.push(['Beat / sample',[S.beat,S.beatby&&('prod. '+S.beatby),S.lic&&('licencia '+S.lic)].filter(Boolean).join(' · ')]);
 doc.setFontSize(11);
 info.filter(r=>r[1]).forEach(([k,v])=>{doc.setFont('helvetica','bold');doc.text(k,L,y);doc.setFont('helvetica','normal');const t=doc.splitTextToSize(String(v),R-L-130);doc.text(t,L+130,y);y+=16*t.length+2;});
 y+=14;
-const cols=S.mst?[['Nombre',140],['Rol',100],['PRO / IPI',85],['Editorial',70],['% Comp.',55],['% Master',58]]:[['Nombre',165],['Rol',115],['PRO / IPI',100],['Editorial',80],['% Comp.',55]];
+const cols=S.mst?[['Nombre',125],['Rol',90],['PRO / IPI',85],['Editorial',105],['% Comp.',55],['% Master',58]]:[['Nombre',150],['Rol',105],['PRO / IPI',95],['Editorial',110],['% Comp.',55]];
 const tw=R-L,scale=tw/cols.reduce((a,c)=>a+c[1],0);cols.forEach(c=>c[1]*=scale);
 const head=()=>{doc.setFillColor(28,28,30);doc.rect(L,y-12,tw,20,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(9);let x=L+6;cols.forEach(([h,w],i)=>{const right=i>=4;doc.text(h,right?x+w-12:x,y+1,right?{align:'right'}:undefined);x+=w;});doc.setTextColor(0);y+=20;};
 head();doc.setFont('helvetica','normal');doc.setFontSize(10);
 S.ps.forEach(p=>{
-const cells=[[p.n,p.art?'"'+p.art+'"':'',p.em].filter(Boolean).join('\n'),p.r,[p.pro,p.ipi&&('IPI '+p.ipi)].filter(Boolean).join('\n')||'—',p.pub||'—',num(p.c)+'%'];
+const cells=[[p.n,p.art?'"'+p.art+'"':'',p.em].filter(Boolean).join('\n'),p.r,[p.pro,p.ipi&&('IPI '+p.ipi)].filter(Boolean).join('\n')||'—',[p.pub,p.pipi&&('IPI '+p.pipi)].filter(Boolean).join('\n')||'—',num(p.c)+'%'];
 if(S.mst)cells.push(num(p.m)+'%');
 const wr=cells.map((c,i)=>doc.splitTextToSize(String(c),cols[i][1]-12));
 const h=Math.max(...wr.map(w=>w.length))*13+10;
