@@ -106,7 +106,7 @@ body.has-bar .fab{display:none}
 </style>
 </head>
 <body>
-<div class="promo" id="promo" hidden><div class="in">Diciembre: <b>10% off</b> en tu primera sesión. <a href="https://cal.com/andresmelz" data-goatcounter-click="reservar-promo">Reserva antes del 31 →</a><button type="button" id="promoX" aria-label="Cerrar aviso">×</button></div></div>
+<div class="promo" id="promo" hidden><div class="in">Diciembre: <b>15% off</b> en tu primera sesión o mezcla. <a href="https://cal.com/andresmelz" data-goatcounter-click="reservar-promo">Reserva antes del 31 →</a><button type="button" id="promoX" aria-label="Cerrar aviso">×</button></div></div>
 <header>
 <div class="wrap">
 <a href="#top" class="serif" style="font-size:20px;letter-spacing:3px;color:var(--ink)">ANDRÉS MELZ</a>
@@ -498,7 +498,7 @@ fetch(ACT,{method:'POST',mode:'no-cors',body:fd}).catch(function(){}).then(funct
 <a class="fab" id="fab" href="https://cal.com/andresmelz" data-goatcounter-click="reservar-flotante">RESERVAR SESIÓN</a>
 <script>
 (function(){
-var pr=document.getElementById('promo'),k='am_promo_dic26';
+var pr=document.getElementById('promo'),k='am_promo_dic26b';
 try{if(Date.now()<Date.parse('2027-01-01T00:00:00-04:00')&&!localStorage.getItem(k))pr.hidden=false;}catch(e){if(Date.now()<Date.parse('2027-01-01T00:00:00-04:00'))pr.hidden=false;}
 document.getElementById('promoX').addEventListener('click',function(){pr.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}});
 var fab=document.getElementById('fab'),hero=document.getElementById('top'),res=document.getElementById('reserva');
